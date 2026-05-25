@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Komut Sözlüğüm</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #89b4fa;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #45475a;
+            border-radius: 8px;
+            background-color: #313244;
+            color: #cdd6f4;
+            outline: none;
+            margin-bottom: 25px;
+        }
+
+        .search-box:focus {
+            border-color: #89b4fa;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card {
+            background-color: #313244;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #a6e3a1;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .command {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            font-weight: bold;
+            color: #f38ba8;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            font-size: 15px;
+            color: #cdd6f4;
+            margin-bottom: 5px;
+        }
+
+        .example {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            color: #fab387;
+            background-color: #181825;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🐧 Linux Komut Sözlüğü</h1>
+    <input type="text" id="searchInput" class="search-box"
+        placeholder="Yapmak istediğin işlemi yaz... (örn: sil, klasör)">
+
+    <div class="container" id="commandsContainer">
+    </div>
+
+    <script>
+        // BURASI BİZİM VERİTABANIMIZ VE DEPOLAMA ALANIMIZ kanka!
+        // Yeni komut öğrendikçe buraya ekleme yapacaksın.
+        const komutlar = [
+            { cmd: "pwd", desc: "Şu anda hangi klasörün (dizinin) içinde olduğunu gösterir.", ex: "pwd", keys: "neredeyim konum klasör nerede dizin" },
+            { cmd: "ls", desc: "Bulunduğun klasörün içindeki dosya ve klasörleri listeler.", ex: "ls -la", keys: "göster listele içerik ne var bak" },
+            { cmd: "cd", desc: "Klasörler arasında geçiş yapmanı, klasöre girmeyi sağlar.", ex: "cd klasor_adi", keys: "git gir değiştir klasör değiştir geçiş" },
+            { cmd: "mkdir", desc: "Yeni bir boş klasör (dizin) oluşturur.", ex: "mkdir yeni_klasor", keys: "oluştur klasör aç yeni klasör" },
+            { cmd: "touch", desc: "Boş bir dosya (metin vb.) oluşturmanı sağlar.", ex: "touch notlar.txt", keys: "dosya oluştur yeni dosya aç yarat" },
+            { cmd: "rm", desc: "Dosya siler. (Klasör silmek için rm -rf kullanılır).", ex: "rm dosya.txt", keys: "sil kaldır yok et temizle" }
+        ];
+
+        const container = document.getElementById('commandsContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        function listele(filtre = "") {
+            container.innerHTML = "";
+            const filtrelenmiş = komutlar.filter(item =>
+                item.cmd.toLowerCase().includes(filtre.toLowerCase()) ||
+                item.desc.toLowerCase().includes(filtre.toLowerCase()) ||
+                item.keys.toLowerCase().includes(filtre.toLowerCase())
+            );
+
+            if (filtrelenmiş.length === 0) {
+                container.innerHTML = "<p style='text-align:center; color:#94e2d5;'>Aradığın komut bulunamadı kanka, bana sor ekleyelim! 😎</p>";
+                return;
+            }
+
+            filtrelenmiş.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="command">> ${item.cmd}</div>
+                    <div class="description">${item.desc}</div>
+                    <div class="example">Örnek: ${item.ex}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            listele(e.target.value);
+        });
+
+        // Sayfa ilk açıldığında her şeyi listele
+        listele();
+    </script>
+</body>
+
+</html>
